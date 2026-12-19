@@ -1,0 +1,16 @@
+name: Official Source Check
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          test -f index.html
+          test -f app.js
+          test -f data/sources.json
+          node -e "const d = require('./data/sources.json'); if (!Array.isArray(d) || d.some(x => !/^https:\/\//.test(x.url))) process.exit(1);"
