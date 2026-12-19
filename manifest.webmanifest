@@ -1,0 +1,10 @@
+{
+  "name": "CHANCE-AI",
+  "short_name": "CHANCE-AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0f172a",
+  "lang": "ar",
+  "dir": "rtl"
+}
